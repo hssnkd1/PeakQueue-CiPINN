@@ -6,7 +6,7 @@ import numpy as np
 import torch
 import pandas as pd
 from model import BalanceNet, inputs, envelope
-from diagnostic import check_exact, paired_resampling
+from diagnostic import check_exact, paired_resampling, threshold_checks
 from verify import verify
 
 
@@ -45,6 +45,21 @@ class AnalysisTests(unittest.TestCase):
             e = np.maximum(np.abs(np.diff(q)) - c[:, None], 0).sum(1)
             self.assertTrue(np.all(q.max(1) <= u + e + 1e-8))
             self.assertTrue(np.all(l <= u + 1e-8))
+
+    def test_threshold_equality_at_bound(self):
+        # Exact envelope U=2400 cells is exactly 80% of 3000.
+        # The adjacent settings exercise each side of the strict inequality.
+        h = 32
+        x = np.asarray([[0, 1140, 120, 0]] * 3, dtype=np.float32) / 114
+        y = (
+            np.tile(np.rint(np.linspace(1140, 120, h + 1)), (3, 1)).astype("float32")
+            / 114
+        )
+        groups = [(str(s), 0.8 * s / 114) for s in (2999, 3000, 3001)]
+        checks = threshold_checks(x, y, groups, h, unit=114)
+        self.assertEqual(checks["below"], 1)
+        self.assertEqual(checks["ambiguous"], 2)
+        self.assertEqual(checks["hidden_in_ambiguous"], 0)
 
     def test_reported(self):
         verify(Path("reported"))

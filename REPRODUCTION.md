@@ -9,10 +9,16 @@ The full computation was independently rerun from the same 320 MiB cached prefix
 
 This check establishes computational reproducibility for the tested software stack. It is not an independent replication on a second switch or a claim that all CPU libraries produce the same files.
 
+## Follow-up check of equality at the threshold
+
+The test and file counts above describe the original run at d2f7569. The revised diagnostic compares the envelope and threshold in native cells or packets. With a gap of 32 records in the primary switch sample, one envelope reaches the threshold exactly at 2,400 cells. The reference maximum was 1,368 cells. The revised count is 3,013 ambiguous intervals and 11,186 with the envelope strictly below the threshold. All 718 hidden crossings are unchanged.
+
+The new boundary test brings the total to 13 passing tests. Running diagnostic.py on the reconstructed data and comparing against the original results changed only the two related counts in reported/ambiguity.csv. The other 13 CSV files are byte-identical to the original version. No additional training was needed. The checksums below refer to the revised files.
+
 ## SHA-256 of the reference CSV files
 
 ~~~text
-d872d9083633e9a7838a145e3d853030bbf574fb18228b7b31412a3868f5d7b2  reported/ambiguity.csv
+c4dd952dbe63a9f8df9768ea24c95cf70310d8ec3bae497b764c3bec251c28a0  reported/ambiguity.csv
 65db8b8a98cf88b79380dfd6b40027f9a818de37d15ff138c4bb9e9c2336cae2  reported/bridge.csv
 da8b135d78040ca1dc584b7301c6455cfceeb6bedf598457e67d54872c01eeb3  reported/events.csv
 9d9844c5784660564e54c8d60ac9a986bfc2556fab6ffb0d24721a4cd32cf3fe  reported/joint.csv
